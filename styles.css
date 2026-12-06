@@ -1660,19 +1660,39 @@ body {
   .projects-grid { grid-template-columns: 1fr; }
   .certs-grid { grid-template-columns: 1fr; }
   .footer-content { flex-direction: column; text-align: center; }
-  .floating-card { width: 140px; padding: 18px 14px; }
-  .floating-cards-group .floating-card:nth-child(1) { top: 5%; left: 5%; }
-  .floating-cards-group .floating-card:nth-child(2) { top: 45%; right: 5%; }
-  .floating-cards-group .floating-card:nth-child(3) { bottom: 5%; left: 50%; }
   
-  /* Mobile: disable drag, keep cards in place */
+  /* Mobile: hero layout - stacked */
+  .hero-container { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .hero-visual { height: auto; order: -1; }
+  .hero-actions { justify-content: center; flex-wrap: wrap; }
+  
+  /* Mobile: floating cards - stacked in flex container, not absolute */
+  .floating-cards-group {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+  }
   .floating-cards-group .floating-card {
-    animation: float 7s ease-in-out infinite;
+    position: relative;
+    top: auto; left: auto; right: auto; bottom: auto;
+    transform: none;
+    animation: none;
+    width: 85%;
+    max-width: 280px;
     pointer-events: auto;
+    touch-action: manipulation;
   }
   .floating-card { cursor: default; }
+  .floating-card:nth-child(1), 
+  .floating-card:nth-child(2), 
+  .floating-card:nth-child(3) {
+    top: auto; left: auto; right: auto; bottom: auto;
+  }
   
-  /* Mobile: profile image smaller */
+  /* Mobile: profile image */
   .profile-image { width: 160px; height: 160px; }
   .profile-ring { inset: -12px; }
   
@@ -1685,62 +1705,65 @@ body {
   .contact-icon { width: 44px; height: 44px; font-size: 1.25rem; }
   
   /* Mobile: form */
-  .form-group input, .form-group textarea { padding: 14px 16px; font-size: 16px; /* prevents zoom on iOS */ }
+  .form-group input, .form-group textarea { padding: 14px 16px; font-size: 16px; }
   
   /* Mobile: disable custom cursor */
   .cursor-trail, .cursor-dot { display: none; }
   
-  /* Mobile: hero visual height */
-  .hero-visual { height: 400px; }
+  /* Mobile: timeline */
+  .timeline-content { width: 100%; padding: 0 20px 0 60px; text-align: left !important; }
+  .timeline-item:nth-child(even) .timeline-content { left: 0; }
+  .timeline::before { left: 20px; }
+  .timeline-marker { left: 20px; }
+  .timeline-header { justify-content: flex-start !important; }
+  .timeline-skills { justify-content: flex-start !important; }
+  .timeline-item:nth-child(odd) .timeline-header { justify-content: flex-start !important; }
 }
 
 @media (max-width: 480px) {
-  .hero-title { font-size: 2.5rem; }
-  .btn { padding: 14px 24px; font-size: 0.85rem; }
-  .stat-number { font-size: 2.25rem; }
-  .project-visual { height: 160px; }
+  .hero-title { font-size: 2.25rem; }
+  .btn { padding: 12px 20px; font-size: 0.8rem; }
+  .stat-number { font-size: 2rem; }
   
   /* Extra small: tighter spacing */
-  .section { padding: 80px 16px; }
+  .section { padding: 70px 12px; }
   .container { padding: 0; }
-  .hero-container { gap: 30px; }
-  .hero-badge { font-size: 0.75rem; padding: 8px 14px; }
-  .hero-subtitle { font-size: 1rem; }
-  .hero-description { font-size: 0.95rem; }
-  .stat { padding: 16px 12px; }
-  .stat-number { font-size: 2rem; }
-  .profile-image { width: 140px; height: 140px; }
-  .floating-card { width: 120px; padding: 14px 10px; }
-  .card-icon { font-size: 2rem; }
-  .card-content h3 { font-size: 0.8rem; }
-  .card-content p { font-size: 0.65rem; }
-  .project-content { padding: 20px 16px; }
-  .project-header h3 { font-size: 0.95rem; }
-  .timeline-card { padding: 20px; }
-  .timeline-header { gap: 10px; }
-  .timeline-icon { width: 36px; height: 36px; font-size: 1.25rem; }
-  .cert-card { padding: 24px 16px; }
-  .contact-form .btn-submit { width: 100%; justify-content: center; }
-  .footer { padding: 40px 16px; }
-  .footer-social { justify-content: center; }
-  
-  /* Disable floating animation on very small screens */
+  .hero-container { gap: 24px; }
+  .hero-badge { font-size: 0.7rem; padding: 6px 12px; }
+  .hero-subtitle { font-size: 0.95rem; }
+  .hero-description { font-size: 0.9rem; }
+  .stat { padding: 14px 10px; }
+  .stat-number { font-size: 1.75rem; }
+  .profile-image { width: 120px; height: 120px; }
+  .profile-ring { inset: -10px; }
   .floating-cards-group .floating-card {
-    position: relative;
-    top: auto; left: auto; right: auto; bottom: auto;
-    transform: none;
-    animation: none;
-    margin: 8px auto;
-    display: block;
-    max-width: 200px;
+    width: 90%;
+    max-width: 260px;
+    padding: 14px 12px;
   }
-  .floating-cards-group {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    position: static;
-  }
+  .card-icon { font-size: 1.75rem; }
+  .card-content h3 { font-size: 0.8rem; }
+  .card-content p { font-size: 0.6rem; }
+  .project-content { padding: 16px 12px; }
+  .project-header h3 { font-size: 0.9rem; }
+  .project-visual { height: 140px; }
+  .timeline-card { padding: 16px; }
+  .timeline-header { gap: 8px; }
+  .timeline-icon { width: 32px; height: 32px; font-size: 1.1rem; }
+  .timeline-content { padding: 0 16px 0 50px; }
+  .timeline::before { left: 16px; }
+  .timeline-marker { left: 16px; }
+  .cert-card { padding: 20px 12px; }
+  .contact-form .btn-submit { width: 100%; justify-content: center; }
+  .footer { padding: 32px 12px; }
+  .footer-social { justify-content: center; gap: 8px; }
+  .social-link { width: 40px; height: 40px; }
+  .nav-height { height: 64px; }
+  .navbar { height: 64px; }
+  .nav-container { padding: 0 12px; }
+  .nav-logo { font-size: 1.2rem; }
+  
+  /* Floating cards already handled in 768px breakpoint */
 }
 
 /* ========================================

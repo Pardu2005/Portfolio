@@ -661,6 +661,149 @@ function initKeyboardNav() {
 }
 
 // ========================================
+// Pull to Refresh (Mobile)
+// ========================================
+function initPullToRefresh() {
+  if (window.innerWidth > 768) return; // Mobile only
+  
+  let startY = 0;
+  let currentY = 0;
+  let pulling = false;
+  let triggered = false;
+  const threshold = 80; // px to trigger refresh
+  const maxPull = 120;
+  
+  // Create pull indicator element
+  const indicator = document.createElement('div');
+  indicator.className = 'pull-refresh-indicator';
+  indicator.innerHTML = `
+    <div class="pull-arrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+    </div>
+    <span class="pull-text">Pull to refresh</span>
+  `;
+  document.body.prepend(indicator);
+  
+  // Styles injected via JS for the indicator
+  const style = document.createElement('style');
+  style.textContent = `
+    .pull-refresh-indicator {
+      position: fixed;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 500;
+      z-index: 9999;
+      pointer-events: none;
+      transition: top 0.2s ease-out, opacity 0.2s ease;
+      opacity: 0;
+    }
+    .pull-refresh-indicator.visible {
+      opacity: 1;
+    }
+    .pull-refresh-indicator.refreshing .pull-text {
+      display: none;
+    }
+    .pull-refresh-indicator.refreshing .pull-arrow svg {
+      animation: spin 1s linear infinite;
+    }
+    .pull-arrow {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  `;
+  document.head.appendChild(style);
+  
+  function handleTouchStart(e) {
+    if (window.scrollY === 0) {
+      startY = e.touches[0].clientY;
+      pulling = true;
+      triggered = false;
+    }
+  }
+  
+  function handleTouchMove(e) {
+    if (!pulling) return;
+    
+    currentY = e.touches[0].clientY;
+    const pullDistance = currentY - startY;
+    
+    if (pullDistance > 0) {
+      e.preventDefault();
+      
+      const progress = Math.min(pullDistance / threshold, 1);
+      const clampedPull = Math.min(pullDistance, maxPull);
+      
+      // Show indicator
+      indicator.classList.add('visible');
+      indicator.style.top = `${-100 + clampedPull * 0.8}px`;
+      indicator.querySelector('.pull-arrow').style.transform = `rotate(${progress * 180}deg)`;
+      
+      // Update text based on progress
+      const textEl = indicator.querySelector('.pull-text');
+      if (progress >= 1 && !triggered) {
+        textEl.textContent = 'Release to refresh';
+      } else if (progress < 1) {
+        textEl.textContent = 'Pull to refresh';
+      }
+    }
+  }
+  
+  function handleTouchEnd() {
+    if (!pulling) return;
+    pulling = false;
+    
+    const pullDistance = currentY - startY;
+    
+    if (pullDistance >= threshold && !triggered) {
+      // Trigger refresh
+      triggered = true;
+      indicator.classList.add('refreshing');
+      indicator.querySelector('.pull-text').textContent = 'Refreshing...';
+      
+      // Haptic feedback if available
+      if (navigator.vibrate) navigator.vibrate(50);
+      
+      setTimeout(() => {
+        location.reload();
+      }, 600);
+    } else {
+      // Reset
+      indicator.classList.remove('visible');
+      setTimeout(() => {
+        indicator.style.top = '-100px';
+        indicator.querySelector('.pull-arrow').style.transform = 'rotate(0deg)';
+        indicator.querySelector('.pull-text').textContent = 'Pull to refresh';
+      }, 300);
+    }
+  }
+  
+  document.addEventListener('touchstart', handleTouchStart, { passive: true });
+  document.addEventListener('touchmove', handleTouchMove, { passive: false });
+  document.addEventListener('touchend', handleTouchEnd, { passive: true });
+}
+
+// ========================================
 // Draggable Floating Cards
 // ========================================
 function initDraggableCards() {
@@ -873,6 +1016,7 @@ function init() {
   initCounters();
   initContactForm();
   initKeyboardNav();
+  initPullToRefresh();
   
   // Visual Effects
   if (!state.reducedMotion) {
