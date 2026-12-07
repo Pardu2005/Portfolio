@@ -285,12 +285,12 @@ function initTypewriter() {
   if (!element) return;
   
   const texts = [
-    'AI-powered applications',
-    'LLM integrations',
-    'intelligent chatbots',
-    'real-time platforms',
-    'voice/vision AI',
-    'developer tools'
+    'AI applications with LLM APIs',
+    'computer vision (YOLO, BLIP)',
+    'voice & vision chatbots',
+    'full-stack GenAI web apps',
+    'cloud deployment (AWS, Render)',
+    'prompt engineering'
   ];
   
   let textIndex = 0;
