@@ -1061,10 +1061,12 @@ function init() {
   initKeyboardNav();
   initPullToRefresh();
   
+  // Custom Cursor (always init unless user prefers reduced motion)
+  initCustomCursor();
+  
   // Visual Effects
   if (!state.reducedMotion) {
     new BackgroundCanvas();
-    initCustomCursor();
     initParallax();
     initProjectTilt();
     initDraggableCards();
