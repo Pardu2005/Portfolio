@@ -669,10 +669,12 @@ body {
 
 .profile-ring {
   position: absolute;
-  top: -14px;
-  left: -14px;
-  width: calc(100% + 28px);
-  height: calc(100% + 28px);
+  top: 50%;
+  left: 50%;
+  width: 228px;
+  height: 228px;
+  margin-left: -114px;
+  margin-top: -114px;
   border: 1.5px solid var(--accent);
   border-radius: 50%;
   opacity: 0.25;
@@ -1818,10 +1820,12 @@ body {
   /* Mobile: profile image */
   .profile-image { width: 160px; height: 160px; }
   .profile-ring { 
-    top: -10px; 
-    left: -10px; 
-    width: calc(100% + 20px); 
-    height: calc(100% + 20px); 
+    top: 50%; 
+    left: 50%; 
+    width: 180px; 
+    height: 180px; 
+    margin-left: -90px; 
+    margin-top: -90px;
     border-width: 1px; 
     opacity: 0.2; 
     inset: auto;
@@ -1950,11 +1954,16 @@ body {
   .stat-number { font-size: 1.75rem; }
   .profile-image { width: 120px; height: 120px; }
   .profile-ring { 
-    top: -8px; 
-    left: -8px; 
-    width: calc(100% + 16px); 
-    height: calc(100% + 16px); 
+    top: 50%; 
+    left: 50%; 
+    width: 140px; 
+    height: 140px; 
+    margin-left: -70px; 
+    margin-top: -70px; 
     border-width: 1px; 
+    opacity: 0.15; 
+    inset: auto;
+  }
     opacity: 0.15; 
     inset: auto;
   }
