@@ -137,26 +137,29 @@ body {
 }
 
 .cursor-dot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
+  box-shadow: 0 0 12px var(--accent), 0 0 24px var(--accent);
+  z-index: 10000;
 }
 
 .cursor-trail {
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid var(--accent);
-  opacity: 0.25;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--accent);
+  opacity: 0.4;
   transition: transform 0.15s ease-out, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  z-index: 9999;
 }
 
 .cursor-trail.hover,
 .cursor-dot.hover {
-  width: 50px;
-  height: 50px;
+  width: 55px;
+  height: 55px;
   border-color: var(--accent-gold);
   background: var(--accent-gold);
+  border-width: 2px;
 }
 
 /* ========================================
@@ -674,9 +677,9 @@ body {
   transform: translate(-50%, -50%);
   width: 228px;
   height: 228px;
-  border: 1.5px solid var(--accent);
+  border: 2px solid var(--accent);
   border-radius: 50%;
-  opacity: 0.25;
+  opacity: 0.4;
   animation: pulse 3s ease-in-out infinite;
   box-sizing: border-box;
 }
@@ -1837,8 +1840,8 @@ body {
     transform: translate(-50%, -50%);
     width: 180px; 
     height: 180px; 
-    border-width: 1px; 
-    opacity: 0.2; 
+    border-width: 1.5px; 
+    opacity: 0.3; 
   }
   
   /* Mobile: project actions stack */
@@ -1970,8 +1973,8 @@ body {
     transform: translate(-50%, -50%);
     width: 140px; 
     height: 140px; 
-    border-width: 1px; 
-    opacity: 0.15; 
+    border-width: 1.5px; 
+    opacity: 0.25; 
   }
   .floating-cards-group .floating-card {
     width: 90%;
