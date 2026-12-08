@@ -372,67 +372,84 @@ function initCounters() {
 }
 
 // ========================================
-// Intersection Observer Animations
+// Intersection Observer Animations (Fluid & Attractive)
 // ========================================
 function initScrollAnimations() {
   if (state.reducedMotion) {
-    // Show all immediately
-    $$('.fade-in, .slide-up, .scale-in').forEach(el => el.style.opacity = 1);
+    $$('.fade-in, .slide-up, .scale-in, .animate-up, .animate-left, .animate-right, .animate-scale').forEach(el => {
+      el.style.opacity = 1;
+      el.style.transform = 'none';
+    });
     return;
   }
   
   const observerOptions = {
     root: null,
-    rootMargin: '0px 0px -50px 0px',
-    threshold: 0.1
+    rootMargin: '0px 0px -80px 0px',
+    threshold: 0.08
   };
   
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'none';
         observer.unobserve(entry.target);
       }
     });
   }, observerOptions);
   
-  // Add animation classes to elements
+  // Add animation classes with staggered delays
   const animatedElements = [
-    { selector: '.section-header', class: 'slide-up' },
-    { selector: '.about-text p', class: 'slide-up' },
-    { selector: '.highlight-item', class: 'slide-up' },
-    { selector: '.skill-category', class: 'slide-up' },
-    { selector: '.project-card', class: 'slide-up' },
-    { selector: '.timeline-item', class: 'slide-up' },
-    { selector: '.cert-card', class: 'scale-in' },
-    { selector: '.contact-card', class: 'slide-up' },
-    { selector: '.contact-form', class: 'slide-up' },
-    { selector: '.floating-card', class: 'scale-in' }
+    { selector: '.section-header', class: 'animate-up' },
+    { selector: '.about-text p', class: 'animate-up' },
+    { selector: '.highlight-item', class: 'animate-up' },
+    { selector: '.skill-category', class: 'animate-up' },
+    { selector: '.project-card', class: 'animate-up' },
+    { selector: '.timeline-item', class: 'animate-left' },
+    { selector: '.cert-card', class: 'animate-scale' },
+    { selector: '.contact-card', class: 'animate-up' },
+    { selector: '.contact-form', class: 'animate-right' },
+    { selector: '.floating-card', class: 'animate-scale' },
+    { selector: '.code-window', class: 'animate-scale' },
+    { selector: '.stat', class: 'animate-up' }
   ];
   
   animatedElements.forEach(({ selector, class: cls }) => {
     $$(selector).forEach((el, i) => {
       el.classList.add(cls);
-      el.style.transitionDelay = `${i * 100}ms`;
+      el.style.animationDelay = `${i * 80}ms`;
+      el.style.opacity = '0';
       observer.observe(el);
     });
   });
   
-  // Skill bars animation
+  // Skill bars animation with smooth fill
   const skillObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const progress = entry.target.querySelector('.skill-progress');
         if (progress) {
           const level = entry.target.dataset.level;
+          progress.style.transition = 'width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1)';
           progress.style.width = `${level}%`;
         }
         skillObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.4 });
   
   $$('.skill-item[data-level]').forEach(el => skillObserver.observe(el));
+  
+  // Highlight items hover glow animation
+  $$('.highlight-item').forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      item.style.animation = 'highlightGlow 2s ease-in-out infinite';
+    });
+    item.addEventListener('mouseleave', () => {
+      item.style.animation = 'none';
+    });
+  });
 }
 
 // ========================================
