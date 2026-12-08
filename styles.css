@@ -269,13 +269,15 @@ body {
   border-radius: var(--radius-md);
   cursor: pointer;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hamburger,
 .hamburger::before,
 .hamburger::after {
-  position: absolute;
-  left: 12px;
+  position: relative;
   width: 20px;
   height: 2px;
   background: var(--text-primary);
@@ -283,13 +285,24 @@ body {
   transition: transform var(--transition-base), opacity var(--transition-base);
 }
 
-.hamburger { top: 50%; transform: translateY(-50%); }
-.hamburger::before { content: ''; top: -7px; }
-.hamburger::after { content: ''; top: 7px; }
+.hamburger::before { 
+  content: ''; 
+  position: absolute; 
+  top: -7px; 
+  left: 0; 
+  width: 20px; 
+}
+.hamburger::after { 
+  content: ''; 
+  position: absolute; 
+  top: 7px; 
+  left: 0; 
+  width: 20px; 
+}
 
 .nav-toggle.active .hamburger { background: transparent; }
-.nav-toggle.active .hamburger::before { transform: rotate(45deg) translate(5px, 5px); }
-.nav-toggle.active .hamburger::after { transform: rotate(-45deg) translate(5px, -5px); }
+.nav-toggle.active .hamburger::before { transform: rotate(45deg) translate(0, 0); top: 0; }
+.nav-toggle.active .hamburger::after { transform: rotate(-45deg) translate(0, 0); top: 0; }
 
 /* ========================================
    Section Base Styles
@@ -656,10 +669,10 @@ body {
 
 .profile-ring {
   position: absolute;
-  inset: -16px;
-  border: 2px solid var(--accent);
+  inset: -12px;
+  border: 1.5px solid var(--accent);
   border-radius: 50%;
-  opacity: 0.3;
+  opacity: 0.25;
   animation: pulse 3s ease-in-out infinite;
 }
 
@@ -1799,7 +1812,7 @@ body {
   
   /* Mobile: profile image */
   .profile-image { width: 160px; height: 160px; }
-  .profile-ring { inset: -12px; }
+  .profile-ring { inset: -8px; border-width: 1px; opacity: 0.2; }
   
   /* Mobile: project actions stack */
   .project-actions { flex-direction: column; }
@@ -1923,7 +1936,7 @@ body {
   .stat { padding: 14px 10px; }
   .stat-number { font-size: 1.75rem; }
   .profile-image { width: 120px; height: 120px; }
-  .profile-ring { inset: -10px; }
+  .profile-ring { inset: -6px; border-width: 1px; opacity: 0.15; }
   .floating-cards-group .floating-card {
     width: 90%;
     max-width: 260px;
