@@ -674,10 +674,9 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
+  transform: translate(-50%, -50%);
   width: 228px;
   height: 228px;
-  margin-left: -114px;
-  margin-top: -114px;
   border: 1.5px solid var(--accent);
   border-radius: 50%;
   opacity: 0.25;
@@ -1827,13 +1826,11 @@ body {
   .profile-ring { 
     top: 50%; 
     left: 50%; 
+    transform: translate(-50%, -50%);
     width: 180px; 
     height: 180px; 
-    margin-left: -90px; 
-    margin-top: -90px;
     border-width: 1px; 
     opacity: 0.2; 
-    inset: auto;
   }
   
   /* Mobile: project actions stack */
@@ -1962,16 +1959,11 @@ body {
   .profile-ring { 
     top: 50%; 
     left: 50%; 
+    transform: translate(-50%, -50%);
     width: 140px; 
     height: 140px; 
-    margin-left: -70px; 
-    margin-top: -70px; 
     border-width: 1px; 
     opacity: 0.15; 
-    inset: auto;
-  }
-    opacity: 0.15; 
-    inset: auto;
   }
   .floating-cards-group .floating-card {
     width: 90%;

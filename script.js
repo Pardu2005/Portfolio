@@ -152,7 +152,8 @@ class BackgroundCanvas {
 // Custom Cursor
 // ========================================
 function initCustomCursor() {
-  if (state.reducedMotion) return;
+  // Only skip if user explicitly prefers reduced motion (not due to device performance)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   
   const trail = $('#cursorTrail');
   const dot = $('#cursorDot');
@@ -1038,8 +1039,8 @@ function checkPerformance() {
   
   if (isLowEnd) {
     document.documentElement.classList.add('low-end');
-    // Reduce particle count
-    state.reducedMotion = true;
+    // Reduce particle count but don't disable custom cursor
+    state.isLowEnd = true;
   }
 }
 
