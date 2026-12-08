@@ -1680,13 +1680,62 @@ body {
 }
 
 @media (max-width: 768px) {
-  .section { padding: 100px var(--container-padding); }
+  .section { padding: 80px 16px; }
+  .container { padding: 0 12px; width: 100%; max-width: 100%; }
+  
+  /* Prevent horizontal overflow globally - force fit to screen */
+  html, body { 
+    overflow-x: hidden; 
+    width: 100%; 
+    max-width: 100vw; 
+    position: relative;
+  }
+  * { 
+    max-width: 100%; 
+    box-sizing: border-box; 
+  }
+  
+  /* Force center alignment for all containers */
+  .container,
+  .hero-container,
+  .about-grid,
+  .skills-grid,
+  .projects-grid,
+  .certs-grid,
+  .contact-grid,
+  .timeline,
+  .footer-content {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+  
+  /* Ensure all text is centered by default on mobile */
+  .hero-content,
+  .section-header,
+  .about-content,
+  .about-text,
+  .about-highlights,
+  .skill-category,
+  .project-card,
+  .project-content,
+  .timeline-content,
+  .timeline-card,
+  .cert-card,
+  .contact-info,
+  .contact-form,
+  .footer-brand {
+    text-align: center;
+  }
+  
   .nav-links {
     position: fixed;
     top: var(--nav-height);
     left: 0; right: 0;
     flex-direction: column;
-    padding: 24px;
+    padding: 20px 16px;
     background: var(--bg-glass);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-color);
@@ -1702,7 +1751,7 @@ body {
     visibility: visible;
   }
   .nav-toggle { display: flex; }
-  .hero-stats { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr; gap: 12px; }
   .about-highlights { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
@@ -1710,23 +1759,31 @@ body {
   .footer-content { flex-direction: column; text-align: center; }
   
   /* Mobile: hero layout - stacked */
-  .hero-container { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .hero-container { grid-template-columns: 1fr; gap: 32px; text-align: center; }
   .hero-visual { height: auto; order: -1; }
-  .hero-actions { justify-content: center; flex-wrap: wrap; }
+  .hero-actions { flex-direction: column; gap: 12px; width: 100%; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
   
-  /* Mobile: floating cards - stacked in flex container, not absolute */
+  /* Mobile: floating cards - stacked in flex container */
   .floating-cards-group {
     position: static;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
-    padding: 20px 0;
+    gap: 12px;
+    padding: 16px 0;
+    width: 100%;
   }
   .floating-cards-group .floating-card {
     position: relative;
     top: auto; left: auto; right: auto; bottom: auto;
     transform: none;
+    animation: none;
+    width: 92%;
+    max-width: 320px;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
     animation: none;
     width: 85%;
     max-width: 280px;
@@ -1806,8 +1863,60 @@ body {
   
   /* Extra small: tighter spacing */
   .section { padding: 70px 12px; }
-  .container { padding: 0; }
+  .container { padding: 0 8px; width: 100%; max-width: 100%; }
   .hero-container { gap: 24px; }
+  
+  /* Force center alignment for all content on small screens */
+  .hero-content,
+  .section-header,
+  .about-content,
+  .about-text,
+  .about-highlights,
+  .skill-category,
+  .project-card,
+  .project-content,
+  .timeline-content,
+  .timeline-card,
+  .cert-card,
+  .contact-info,
+  .contact-form,
+  .footer-brand,
+  .floating-cards-group {
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Force buttons and form elements to full width and centered */
+  .btn,
+  .project-actions .btn,
+  .contact-form .btn-submit,
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Center all flex containers */
+  .hero-actions,
+  .project-actions,
+  .floating-cards-group,
+  .skills-grid,
+  .projects-grid,
+  .certs-grid,
+  .contact-grid,
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
   .hero-badge { font-size: 0.7rem; padding: 6px 12px; }
   .hero-subtitle { font-size: 0.95rem; }
   .hero-description { font-size: 0.9rem; }
