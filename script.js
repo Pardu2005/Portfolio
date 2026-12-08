@@ -821,7 +821,7 @@ function initPullToRefresh() {
 }
 
 // ========================================
-// Draggable Floating Cards
+// Draggable Floating Cards (Desktop + Mobile)
 // ========================================
 function initDraggableCards() {
   const cards = document.querySelectorAll('.floating-cards-group .floating-card');
@@ -830,86 +830,98 @@ function initDraggableCards() {
   if (!cards.length || !container) return;
   
   let activeCard = null;
-  let offsetX = 0;
-  let offsetY = 0;
   let isDragging = false;
-  let initialX = 0;
-  let initialY = 0;
+  let startX = 0;
+  let startY = 0;
+  let cardStartX = 0;
+  let cardStartY = 0;
   
   // Store original positions
   const originalPositions = new Map();
   
-  cards.forEach(card => {
+  // Check if mobile layout (flex column)
+  const isMobile = window.innerWidth <= 768;
+  
+  function getCardPosition(card) {
     const style = window.getComputedStyle(card);
-    const top = parseFloat(style.top) || 0;
-    const left = parseFloat(style.left) || 0;
-    const right = parseFloat(style.right) || 0;
-    const bottom = parseFloat(style.bottom) || 0;
-    const transform = style.transform;
-    
-    originalPositions.set(card, { top, left, right, bottom, transform });
-    
-    // Make cards draggable
-    card.style.cursor = 'grab';
+    return {
+      left: parseFloat(style.left) || 0,
+      top: parseFloat(style.top) || 0,
+      right: parseFloat(style.right) || 0,
+      bottom: parseFloat(style.bottom) || 0,
+      transform: style.transform,
+      position: style.position
+    };
+  }
+  
+  function enableDrag(card) {
+    card.style.cursor = isMobile ? 'grab' : 'grab';
     card.style.userSelect = 'none';
+    card.style.touchAction = 'none';
+  }
+  
+  function startDrag(card, clientX, clientY) {
+    if (isDragging) return;
     
-    // Mouse down
-    card.addEventListener('mousedown', (e) => {
-      if (e.button !== 0) return; // Only left click
-      
-      activeCard = card;
-      isDragging = true;
-      card.style.cursor = 'grabbing';
-      card.style.zIndex = '100';
-      card.style.transition = 'none';
-      
-      // Get current position
+    activeCard = card;
+    isDragging = true;
+    card.style.cursor = 'grabbing';
+    card.style.zIndex = '1000';
+    card.style.transition = 'none';
+    
+    // On mobile, make card absolutely positioned within container
+    if (isMobile) {
       const rect = card.getBoundingClientRect();
       const containerRect = container.getBoundingClientRect();
-      
-      initialX = e.clientX;
-      initialY = e.clientY;
-      
-      // Calculate offset from card's current position
-      offsetX = rect.left - containerRect.left + rect.width / 2;
-      offsetY = rect.top - containerRect.top + rect.height / 2;
-      
-      // Pause float animation
-      card.style.animationPlayState = 'paused';
-      
-      e.preventDefault();
-    });
-  });
+      card.style.position = 'absolute';
+      card.style.left = `${rect.left - containerRect.left}px`;
+      card.style.top = `${rect.top - containerRect.top}px`;
+      card.style.width = `${rect.width}px`;
+      card.style.margin = '0';
+    }
+    
+    const rect = card.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    
+    cardStartX = rect.left - containerRect.left;
+    cardStartY = rect.top - containerRect.top;
+    startX = clientX;
+    startY = clientY;
+    
+    card.style.animationPlayState = 'paused';
+  }
   
-  // Mouse move
-  document.addEventListener('mousemove', (e) => {
+  function moveDrag(clientX, clientY) {
     if (!isDragging || !activeCard) return;
     
     const containerRect = container.getBoundingClientRect();
     const cardRect = activeCard.getBoundingClientRect();
     
-    // Calculate new position relative to container
-    const newX = e.clientX - containerRect.left - cardRect.width / 2;
-    const newY = e.clientY - containerRect.top - cardRect.height / 2;
+    // Calculate delta
+    const deltaX = clientX - startX;
+    const deltaY = clientY - startY;
     
-    // Constrain within container bounds (with some margin)
-    const margin = 40;
+    // New position
+    let newX = cardStartX + deltaX;
+    let newY = cardStartY + deltaY;
+    
+    // Constrain within container bounds
+    const margin = 20;
     const maxX = containerRect.width - cardRect.width - margin;
     const maxY = containerRect.height - cardRect.height - margin;
     
-    const constrainedX = Math.max(margin, Math.min(maxX, newX));
-    const constrainedY = Math.max(margin, Math.min(maxY, newY));
+    newX = Math.max(margin, Math.min(maxX, newX));
+    newY = Math.max(margin, Math.min(maxY, newY));
     
     // Apply position
-    activeCard.style.left = `${constrainedX}px`;
-    activeCard.style.top = `${constrainedY}px`;
+    activeCard.style.left = `${newX}px`;
+    activeCard.style.top = `${newY}px`;
     activeCard.style.right = 'auto';
     activeCard.style.bottom = 'auto';
     activeCard.style.transform = 'none';
-  });
+  }
   
-  // Mouse up
-  document.addEventListener('mouseup', () => {
+  function endDrag() {
     if (!isDragging || !activeCard) return;
     
     activeCard.style.cursor = 'grab';
@@ -917,90 +929,94 @@ function initDraggableCards() {
     activeCard.style.transition = '';
     activeCard.style.animationPlayState = '';
     
+    // On mobile, keep absolute positioning but allow return to original
+    if (isMobile) {
+      activeCard.style.transition = 'all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    }
+    
     activeCard = null;
     isDragging = false;
-  });
+  }
   
-  // Touch support
+  // Initialize all cards
   cards.forEach(card => {
+    const pos = getCardPosition(card);
+    originalPositions.set(card, pos);
+    enableDrag(card);
+    
+    // Mouse events
+    card.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      startDrag(card, e.clientX, e.clientY);
+      e.preventDefault();
+    });
+    
+    // Touch events
     card.addEventListener('touchstart', (e) => {
       if (e.touches.length !== 1) return;
-      
-      activeCard = card;
-      isDragging = true;
-      card.style.zIndex = '100';
-      card.style.transition = 'none';
-      
-      const touch = e.touches[0];
-      const rect = card.getBoundingClientRect();
-      const containerRect = container.getBoundingClientRect();
-      
-      initialX = touch.clientX;
-      initialY = touch.clientY;
-      
-      offsetX = rect.left - containerRect.left + rect.width / 2;
-      offsetY = rect.top - containerRect.top + rect.height / 2;
-      
-      card.style.animationPlayState = 'paused';
-      
+      startDrag(card, e.touches[0].clientX, e.touches[0].clientY);
       e.preventDefault();
     }, { passive: false });
   });
   
+  // Global mouse move
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    moveDrag(e.clientX, e.clientY);
+  });
+  
+  // Global touch move
   document.addEventListener('touchmove', (e) => {
     if (!isDragging || !activeCard || e.touches.length !== 1) return;
-    
-    const touch = e.touches[0];
-    const containerRect = container.getBoundingClientRect();
-    const cardRect = activeCard.getBoundingClientRect();
-    
-    const newX = touch.clientX - containerRect.left - cardRect.width / 2;
-    const newY = touch.clientY - containerRect.top - cardRect.height / 2;
-    
-    const margin = 40;
-    const maxX = containerRect.width - cardRect.width - margin;
-    const maxY = containerRect.height - cardRect.height - margin;
-    
-    const constrainedX = Math.max(margin, Math.min(maxX, newX));
-    const constrainedY = Math.max(margin, Math.min(maxY, newY));
-    
-    activeCard.style.left = `${constrainedX}px`;
-    activeCard.style.top = `${constrainedY}px`;
-    activeCard.style.right = 'auto';
-    activeCard.style.bottom = 'auto';
-    activeCard.style.transform = 'none';
-    
+    moveDrag(e.touches[0].clientX, e.touches[0].clientY);
     e.preventDefault();
   }, { passive: false });
   
-  document.addEventListener('touchend', () => {
-    if (!isDragging || !activeCard) return;
-    
-    activeCard.style.zIndex = '';
-    activeCard.style.transition = '';
-    activeCard.style.animationPlayState = '';
-    
-    activeCard = null;
-    isDragging = false;
-  });
+  // Global mouse up
+  document.addEventListener('mouseup', endDrag);
   
-  // Double-click to reset position
+  // Global touch end
+  document.addEventListener('touchend', endDrag);
+  
+  // Double-click/tap to reset position
   cards.forEach(card => {
     card.addEventListener('dblclick', () => {
       const original = originalPositions.get(card);
       if (original) {
         card.style.transition = 'all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
-        card.style.left = original.left ? `${original.left}%` : 'auto';
-        card.style.top = original.top ? `${original.top}%` : 'auto';
-        card.style.right = original.right ? `${original.right}%` : 'auto';
-        card.style.bottom = original.bottom ? `${original.bottom}%` : 'auto';
-        card.style.transform = original.transform || 'none';
+        
+        if (isMobile) {
+          // On mobile, restore to flex layout
+          card.style.position = '';
+          card.style.left = '';
+          card.style.top = '';
+          card.style.width = '';
+          card.style.margin = '';
+        } else {
+          // On desktop, restore absolute positioning
+          card.style.left = original.left ? `${original.left}%` : 'auto';
+          card.style.top = original.top ? `${original.top}%` : 'auto';
+          card.style.right = original.right ? `${original.right}%` : 'auto';
+          card.style.bottom = original.bottom ? `${original.bottom}%` : 'auto';
+          card.style.transform = original.transform || 'none';
+          card.style.position = original.position;
+        }
         
         setTimeout(() => {
           card.style.transition = '';
         }, 500);
       }
     });
+  });
+  
+  // Handle window resize to re-enable drag
+  let resizeTimeout;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      // Re-initialize on resize to handle mobile/desktop switch
+      initDraggableCards();
+    }, 250);
   });
 }
 
