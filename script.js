@@ -752,6 +752,15 @@ function initPullToRefresh() {
   document.head.appendChild(style);
   
   function handleTouchStart(e) {
+    // Don't trigger pull-to-refresh if touching draggable cards, profile frame, or floating cards
+    const target = e.target;
+    if (target.closest('.floating-cards-group .floating-card') || 
+        target.closest('.profile-frame') ||
+        target.closest('.profile-image') ||
+        target.closest('.profile-ring')) {
+      return;
+    }
+    
     if (window.scrollY === 0) {
       startY = e.touches[0].clientY;
       pulling = true;
