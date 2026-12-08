@@ -154,9 +154,14 @@ class BackgroundCanvas {
 function initCustomCursor() {
   // Only skip if user explicitly prefers reduced motion (not due to device performance)
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Skip on touch-only devices
+  if (window.matchMedia('(pointer: coarse)').matches) return;
   
   const trail = $('#cursorTrail');
   const dot = $('#cursorDot');
+  if (!trail || !dot) return;
+
+  document.body.classList.add('custom-cursor-active');
   
   document.addEventListener('mousemove', (e) => {
     state.cursorTarget.x = e.clientX;
