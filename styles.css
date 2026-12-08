@@ -665,6 +665,8 @@ body {
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 10;
+  width: 200px;
+  height: 200px;
 }
 
 .profile-ring {
@@ -1818,6 +1820,7 @@ body {
   }
   
   /* Mobile: profile image */
+  .profile-frame { width: 160px; height: 160px; }
   .profile-image { width: 160px; height: 160px; }
   .profile-ring { 
     top: 50%; 
@@ -1952,6 +1955,7 @@ body {
   .hero-description { font-size: 0.9rem; }
   .stat { padding: 14px 10px; }
   .stat-number { font-size: 1.75rem; }
+  .profile-frame { width: 120px; height: 120px; }
   .profile-image { width: 120px; height: 120px; }
   .profile-ring { 
     top: 50%; 
